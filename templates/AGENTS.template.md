@@ -179,6 +179,31 @@ superseded information that no longer helps readers understand the current syste
 - Use a concise one-line docstring as the first statement of each Python module and main class, function, or method.
 - Use comments on significant blocks to explain non-obvious behavior, constraints, or decisions.
 
+## Tracking Discoveries in GitHub Issues
+
+During implementation, review, and testing, record actionable bugs, improvements, feature proposals, and technical
+debt in the repository's GitHub Issues as you discover them. Keep the current task focused. Filing a proposal
+does not authorize implementation or change the project's specifications.
+
+- Follow the repository's reporting policy. Route suspected vulnerabilities through private security reporting.
+  Keep secrets, personal data, and sensitive logs out of issues and attachments.
+- Search open and closed issues and related pull requests first. Add new evidence to a matching issue instead of
+  duplicating it. If a fixed problem recurs, link the regression to the prior fix.
+- Open one issue per distinct follow-up using the applicable template. Give it a specific title, explain the impact,
+  link relevant evidence, and state how to verify the outcome. For bugs, include reproduction steps or a failing
+  test and expected versus actual behavior. For proposals, describe the user need and benefit. Flag uncertainty.
+- Apply relevant type and area labels. Set priority using the project's field or priority labels and briefly
+  explain the impact and urgency. If no scale exists, use priority labels such as `priority: high` for blocked
+  workflows or data loss, `priority: medium` for significant problems with a workaround, and `priority: low`
+  for minor improvements.
+- Add the issue to the relevant GitHub Project and set its tracking fields when the repository uses one. Reuse
+  existing labels, milestones, and views. Where permitted, create or update labels and project views to fill
+  recurring gaps, and create or assign milestones only for established goals or releases. Preserve existing
+  workflows and avoid inventing deadlines.
+- Link follow-ups in the work report and relevant pull requests. Use closing keywords only for issues the change
+  resolves. If filing or triage is blocked, report the blocker and provide a sanitized issue draft or the missing
+  metadata so the finding is not lost.
+
 ## Change Planning and Commits
 
 - For large changes, always break the work into logical, independently implementable parts. Implement and commit each
@@ -284,6 +309,7 @@ appropriate groups, and avoid incidental upgrades or toolchain changes unrelated
 - Check the resulting behavior where relevant, review the final changes for unintended edits, and maintain the
   affected specifications under the documentation policies above.
 - Report what changed, the checks actually run and their results, and any unresolved limitations.
+  Verify that each [follow-up](#tracking-discoveries-in-github-issues) has an issue link or a documented blocker.
 
 Record the project's concrete completion requirements:
 
