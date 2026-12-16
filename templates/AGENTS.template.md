@@ -18,6 +18,26 @@ Projects without a UI may omit it.
 Update these documents alongside the application to reflect its current intended state. Document each topic
 in one appropriate place, use links instead of repeating details, and keep shared rules and decisions consistent.
 
+### Project at a Glance
+
+Always maintain a **Project at a Glance** section near the top of the root `SPECS.md`. Create it when adopting
+these instructions or on the first task if it is missing. Aim for a single screen the owner can scan quickly.
+Link to the relevant specifications for details.
+
+- Draw a compact Mermaid diagram of the current system. Group the main components by where they run and label
+  arrows with what each connection does. For deployed projects, show what triggers deployment and how changes
+  reach the host. For local projects, show the local workflow.
+- For projects with services, add a table below the diagram. Use **Service**, **Provider or host**,
+  **Where to manage it**, and **Cost** as columns. Match the diagram's names and link to dashboards or
+  operating instructions safe to share with repository readers. Cover hosting, databases, storage, domain
+  registration, DNS, incoming and outgoing email, and other dependencies as applicable.
+- Show each plan's price, currency, billing interval, and last verification date. Distinguish confirmed free
+  plans from unknown costs. Summarize known fixed costs as a monthly equivalent per currency, counting shared
+  plans once. List usage charges and estimates separately and flag incomplete totals.
+- Verify the current setup against available configuration, deployment records, and billing sources. Mark
+  unverified details clearly and keep planned changes separate from live services. Omit credentials, private
+  account details, and sensitive billing data.
+
 ### UI Design Guidance
 
 - Read root `DESIGN.md` before relevant visual or interaction work. If it is missing, create it when establishing
@@ -99,8 +119,8 @@ Keep the documentation coherent, concise, and easy to navigate as the applicatio
 ### Document Structure
 
 Use a consistent structure across specifications, with headings and detail suited to each document's scope. The root
-specification should present the project-wide view and link to area specifications. Area documents should define their
-purpose and boundaries, then cover the requirements and design relevant to that scope.
+specification must include [Project at a Glance](#project-at-a-glance) and link to area specifications. Area
+documents should define their purpose and boundaries, then cover the requirements and design relevant to that scope.
 
 Recommended sections, included where relevant:
 
@@ -308,6 +328,9 @@ appropriate groups, and avoid incidental upgrades or toolchain changes unrelated
   shared behavior, failures, or unresolved risks justify it; avoid tests that merely mirror the implementation.
 - Check the resulting behavior where relevant, review the final changes for unintended edits, and maintain the
   affected specifications under the documentation policies above.
+- Check [Project at a Glance](#project-at-a-glance) in the root `SPECS.md` before finishing each task. If the
+  setup or costs change or you find stale information, update the diagram, table, and totals as needed in the
+  same change. Check that the diagram renders after editing it.
 - Report what changed, the checks actually run and their results, and any unresolved limitations.
   Verify that each [follow-up](#tracking-discoveries-in-github-issues) has an issue link or a documented blocker.
 
