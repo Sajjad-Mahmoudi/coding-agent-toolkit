@@ -1,5 +1,8 @@
 # Repository Guidelines
 
+Write in plain, clear language. Use simple, concise, natural phrasing that readers can easily understand.
+Use formal wording only when the context calls for it.
+
 ## Project Documentation Architecture
 
 Use specification documents as the project's primary long-term reference for business analysis, functional
