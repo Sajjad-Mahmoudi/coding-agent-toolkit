@@ -229,15 +229,23 @@ does not authorize implementation or change the project's specifications.
 ## GitHub Issue Labels
 
 Keep labels current on every issue you open or work to resolve. Apply relevant labels such as `bug`,
-`enhancement`, or `documentation`. Reuse existing labels. When needed and permitted, create or update labels
-to match the repository's naming conventions and the environments it uses.
+`enhancement`, or `documentation`. Ensure the repository also has the following labels wherever applicable.
+Reuse existing labels and, when permitted, create missing labels or update their descriptions.
 
-- Update the issue itself as each deployment or test result is confirmed. Track each environment separately.
-- Apply `deployed on staging` or `deployed on production` only after confirming that the deployment succeeded
-  and included the change for that issue.
-- Apply `tested on staging` or `tested on production` only after the relevant checks pass against that change
-  in that environment. A successful deployment alone does not confirm testing.
-- Remove status labels that no longer apply, for example after a rollback. Preserve unrelated labels.
+| Label | When to apply it |
+| --- | --- |
+| `in production` | The relevant code has been deployed to production. |
+| `on staging` | The relevant code has been deployed to staging. |
+| `need testing` | The change still needs testing or retesting in a required environment. |
+| `invalid` | The report appears incorrect. |
+| `duplicate` | This issue or pull request already exists. Link to the original. |
+| `question` | Further information is requested. |
+| `tested on staging` | The relevant tests passed against the deployed change on staging. |
+| `tested in production` | The relevant tests passed against the deployed change in production. |
+
+Update the issue as you confirm each deployment and test result. Track each environment separately.
+A successful deployment alone does not confirm testing. Remove `need testing` once all required tests pass.
+Remove status labels that no longer apply, for example after a rollback. Preserve unrelated labels.
 
 ## Closing GitHub Issues
 
@@ -252,11 +260,17 @@ closing keywords only when the change resolves the issue and all required checks
 
 - For large changes, always break the work into logical, independently implementable parts. Implement and commit each
   part separately.
-- Commit messages must follow the format `type(scope): <message>`. Use present-tense summaries, for example
-  `feat(timeline): Improve timeline pagination (#123)`.
-- Every issue-related commit must include the corresponding GitHub issue number in its message. If a commit
-  relates to multiple issues, include each issue number.
-- Squash development commits before merging and preserve all issue references in the final commit message.
+- Use a present-tense commit title in the format `type(scope): <message>`. Keep issue numbers out of the title.
+- Every issue-related commit must list all corresponding GitHub issue numbers in a `Refs:` footer. Leave a
+  blank line before the footer and separate multiple numbers with commas.
+
+  ```text
+  feat(timeline): Improve timeline pagination
+
+  Refs: #123, #456
+  ```
+
+- Squash development commits before merging and preserve all issue references in the final `Refs:` footer.
 - Every issue-related pull request must list all corresponding GitHub issue numbers in its description,
   for example `Related issues: #123, #456`.
 - Pull requests should link relevant tickets, document any migrations and environment changes, include
