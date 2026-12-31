@@ -220,12 +220,33 @@ does not authorize implementation or change the project's specifications.
   workflows or data loss, `priority: medium` for significant problems with a workaround, and `priority: low`
   for minor improvements.
 - Add the issue to the relevant GitHub Project and set its tracking fields when the repository uses one. Reuse
-  existing labels, milestones, and views. Where permitted, create or update labels and project views to fill
-  recurring gaps, and create or assign milestones only for established goals or releases. Preserve existing
-  workflows and avoid inventing deadlines.
-- Link follow-ups in the work report and relevant pull requests. Use closing keywords only for issues the change
-  resolves. If filing or triage is blocked, report the blocker and provide a sanitized issue draft or the missing
-  metadata so the finding is not lost.
+  existing milestones and views. Where permitted, create or update project views to fill recurring gaps and
+  create or assign milestones only for established goals or releases. Preserve existing workflows and avoid
+  inventing deadlines.
+- Link follow-ups in the work report and relevant pull requests. If filing or triage is blocked, report the
+  blocker and provide a sanitized issue draft or the missing metadata so the finding is not lost.
+
+## GitHub Issue Labels
+
+Keep labels current on every issue you open or work to resolve. Apply relevant labels such as `bug`,
+`enhancement`, or `documentation`. Reuse existing labels. When needed and permitted, create or update labels
+to match the repository's naming conventions and the environments it uses.
+
+- Update the issue itself as each deployment or test result is confirmed. Track each environment separately.
+- Apply `deployed on staging` or `deployed on production` only after confirming that the deployment succeeded
+  and included the change for that issue.
+- Apply `tested on staging` or `tested on production` only after the relevant checks pass against that change
+  in that environment. A successful deployment alone does not confirm testing.
+- Remove status labels that no longer apply, for example after a rollback. Preserve unrelated labels.
+
+## Closing GitHub Issues
+
+When a fix requires production deployment, close the issue only after confirming that the fix is live in
+production and the relevant tests have passed there. If either step fails or remains unverified, leave the
+issue open and note what remains to be done.
+
+Use plain issue references such as `#123` in commits and pull requests while verification is pending. Use
+closing keywords only when the change resolves the issue and all required checks have passed.
 
 ## Change Planning and Commits
 
