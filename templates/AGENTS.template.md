@@ -253,8 +253,10 @@ closing keywords only when the change resolves the issue and all required checks
 - For large changes, always break the work into logical, independently implementable parts. Implement and commit each
   part separately.
 - Commit messages must follow the format `type(scope): <message>`. Use present-tense summaries, for example
-  `feat(timeline): Improve timeline pagination`.
-- Squash development commits before merging.
+  `feat(timeline): Improve timeline pagination (#123)`.
+- Every issue-related commit must include the corresponding GitHub issue number in its message. If a commit
+  relates to multiple issues, include each issue number.
+- Squash development commits before merging and preserve all issue references in the final commit message.
 - Pull requests should link relevant issues or tickets, document any migrations and environment changes, include
   screenshots for UI work, and list validation commands.
 
